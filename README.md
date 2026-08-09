@@ -28,5 +28,3 @@ A research report on why timely patching matters, covering real-world breaches c
 
 ---
 
-## About Me
-Maria Gull — BS Computer Science student, aspiring Security Analyst.
