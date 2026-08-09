@@ -1,0 +1,84 @@
+# Nmap Scan Results — Task 1: Basic Network Scanning
+
+**Target:** 127.0.0.1 (localhost — own machine, scanned with permission as owner)
+**Date:** August 9, 2026
+**Tool:** Nmap 7.99
+
+---
+
+## Scan 1 — Basic Scan
+**Command:** `nmap 127.0.0.1`
+
+```
+Nmap scan report for 127.0.0.1
+Host is up (0.00060s latency).
+Not shown: 989 closed tcp ports (reset)
+PORT      STATE SERVICE
+135/tcp   open  msrpc
+445/tcp   open  microsoft-ds
+554/tcp   open  rtsp
+1688/tcp  open  nsjtp-data
+2869/tcp  open  icslap
+5357/tcp  open  wsdapi
+10243/tcp open  unknown
+49152/tcp open  unknown
+49153/tcp open  unknown
+49154/tcp open  unknown
+49155/tcp open  unknown
+```
+11 open ports found in 0.29 seconds.
+
+---
+
+## Scan 2 — Service Version Detection
+**Command:** `nmap -sV 127.0.0.1`
+
+```
+PORT      STATE SERVICE      VERSION
+135/tcp   open  msrpc        Microsoft Windows RPC
+445/tcp   open  microsoft-ds Microsoft Windows 7 - 10 microsoft-ds (workgroup: WORKGROUP)
+554/tcp   open  rtsp?
+1688/tcp  open  nsjtp-data?
+2869/tcp  open  http         Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+5357/tcp  open  http         Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+10243/tcp open  http         Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+49152/tcp open  msrpc        Microsoft Windows RPC
+49153/tcp open  msrpc        Microsoft Windows RPC
+49154/tcp open  msrpc        Microsoft Windows RPC
+49155/tcp open  msrpc        Microsoft Windows RPC
+
+Service Info: Host: MARIA-PC; OS: Windows; CPE: cpe:/o:microsoft:windows
+```
+Scanned in 126.14 seconds.
+
+---
+
+## Scan 3 — OS Detection
+**Command:** `nmap -O 127.0.0.1`
+
+```
+Device type: general purpose
+Running: Microsoft Windows 7|8.1
+OS CPE: cpe:/o:microsoft:windows_7 cpe:/o:microsoft:windows_8.1:r1
+OS details: Microsoft Windows 7 or 8.1 R1
+Network Distance: 0 hops
+```
+Scanned in 1.41 seconds.
+
+---
+
+## Port-by-Port Analysis
+
+| Port | Service | What it does | Security Risk? |
+|---|---|---|---|
+| 135/tcp | MSRPC (Microsoft RPC) | Windows Remote Procedure Call endpoint mapper — used by many Windows services to communicate. | **Medium risk.** Historically exploited by worms (e.g., Blaster). Should not be exposed to the internet, only trusted local networks. |
+| 445/tcp | microsoft-ds (SMB) | File and printer sharing (Server Message Block protocol). | **High risk.** SMB has been the entry point for major exploits (e.g., EternalBlue/WannaCry). Should never be exposed externally and kept patched. |
+| 554/tcp | RTSP | Real Time Streaming Protocol — used for media/streaming control. | **Low-Medium risk.** Only a concern if an actual streaming service is running and misconfigured. |
+| 1688/tcp | nsjtp-data | Often associated with Windows/Office activation services (KMS) on some systems. | **Low risk** on a local machine; worth confirming what's actually bound to it. |
+| 2869/tcp, 5357/tcp, 10243/tcp | Microsoft HTTPAPI httpd (SSDP/UPnP) | Used for UPnP device discovery (Universal Plug and Play) and WSDAPI (Web Services on Devices). | **Medium risk.** UPnP has a history of vulnerabilities and is often recommended to be disabled unless actively needed, especially on networks with untrusted devices. |
+| 49152–49155/tcp | MSRPC (dynamic/ephemeral ports) | Dynamically allocated ports Windows uses for RPC communication between services. | **Low-Medium risk** individually, but part of the same RPC attack surface as port 135. |
+
+---
+
+## Ethics Note
+This scan was performed exclusively against `127.0.0.1` (localhost) — my own machine. No external or third-party systems were scanned. Network scanning without explicit authorization is illegal and unethical; this exercise was conducted strictly for educational purposes as part of the OIBSIP internship task.
