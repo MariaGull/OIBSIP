@@ -8,7 +8,7 @@
 
 ## 1. Introduction
 
-Every organisation that connects a device to a network exposes itself to risk. As businesses move more of their operations online — banking, healthcare records, communication, e-commerce — the attack surface available to malicious actors grows in parallel. Network security threats are not abstract, theoretical risks: they cause real financial loss, reputational damage, and in some cases physical harm (for example, when hospital systems go offline). Understanding how the most common network attacks work is the first step toward defending against them. This report covers four major threat categories — Denial of Service attacks, Man-in-the-Middle attacks, IP Spoofing, and DNS Poisoning — explaining their mechanics, real-world impact, and practical mitigation strategies.
+Every organisation that connects a device to a network exposes itself to risk. As businesses move more of their operations online — banking, healthcare records, communication, e-commerce the attack surface available to malicious actors grows in parallel. Network security threats are not abstract, theoretical risks: they cause real financial loss, reputational damage, and in some cases physical harm (for example, when hospital systems go offline). Understanding how the most common network attacks work is the first step toward defending against them. This report covers four major threat categories — Denial of Service attacks, Man-in-the-Middle attacks, IP Spoofing, and DNS Poisoning — explaining their mechanics, real-world impact, and practical mitigation strategies.
 
 ---
 
